@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #22303c; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; display: flex; flex-direction: column; }
+  #toolbar {
+    display: flex; align-items: center; gap: 5px; flex-wrap: nowrap;
+    padding: 5px 8px; background: #22303c; color: #eaf2f8;
+  }
+  #toolbar .logo { font-weight: 800; font-size: 16px; letter-spacing: 0.5px; margin-right: 6px; white-space: nowrap; }
+  #toolbar .logo span { color: #ffc93c; }
+  #toolbar button {
+    border: 1px solid #4a6072; background: #31465a; color: #eaf2f8;
+    border-radius: 7px; padding: 6px 8px; font-size: 12px; font-weight: 600;
+    cursor: pointer; white-space: nowrap;
+  }
+  #toolbar button:hover { background: #3d5a73; }
+  #toolbar button.active { background: #ffc93c; color: #22303c; border-color: #ffc93c; }
+  #toolbar select {
+    border: 1px solid #4a6072; background: #31465a; color: #eaf2f8;
+    border-radius: 7px; padding: 6px 6px; font-size: 12px; font-weight: 600;
+  }
+  #toolbar .spacer { flex: 1; }
+  #stage { position: relative; flex: 1; min-height: 0; }
+  #game { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+  #banner {
+    position: absolute; left: 50%; top: 22%; transform: translate(-50%, -50%) scale(0.9);
+    background: rgba(34, 48, 60, 0.92); color: #ffc93c; font-weight: 800; font-size: 26px;
+    padding: 14px 26px; border-radius: 14px; border: 2px solid #ffc93c;
+    opacity: 0; pointer-events: none; transition: opacity 0.18s, transform 0.18s;
+    white-space: nowrap;
+  }
+  #banner.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  #statusbar {
+    display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    padding: 7px 12px; background: #22303c; color: #cfe0ec; font-size: 13px;
+  }
+  #statusbar b { color: #ffffff; }
+  #statusbar #hint { color: #9fb6c6; font-style: italic; }
+</style>
+</head>
+<body>
+  <div id="toolbar">
+    <div class="logo">TUMBLE<span>WORKS</span></div>
+    <button data-tool="ball" title="Ball (1)">&#9679; Ball</button>
+    <button data-tool="crate" title="Crate (2)">&#9638; Crate</button>
+    <button data-tool="plank" title="Plank (3)">&#9644; Plank</button>
+    <button data-tool="rope" title="Rope (4)">&#8767; Rope</button>
+    <button data-tool="car" title="Car (5)">&#9673; Car</button>
+    <button data-tool="bomb" title="Bomb (6)">&#10039; Bomb</button>
+    <button data-tool="erase" title="Erase (7)">&#9003; Erase</button>
+    <select id="challenge" title="Challenge">
+      <option value="tower">Tower: reach the star</option>
+      <option value="demolition">Demolition: topple the targets</option>
+      <option value="free">Free play</option>
+    </select>
+    <div class="spacer"></div>
+    <button id="gravity" title="Toggle gravity (G)">Gravity: Earth</button>
+    <button id="sound" title="Toggle sound">Sound: On</button>
+    <button id="pause" title="Pause (Space)">Pause</button>
+    <button id="clear" title="Reset the yard (C)">Reset</button>
+  </div>
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <div id="banner"></div>
+  </div>
+  <div id="statusbar">
+    <span><b id="score">Score 0</b></span>
+    <span id="parts">0 parts</span>
+    <span id="status">Reach the star</span>
+    <span id="hint">Click to drop a bouncy ball</span>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
